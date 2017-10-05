@@ -45,6 +45,17 @@ First, it might be necessary to set the internal parameters for the remote PACS 
 
 Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding value in the environment. This of course assumes that the PACS server is running on the same host as the `pfdcm` service itself.
 
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+'{  "action": "internalctl",
+    "meta": {
+                "var":     "%HOST_IP",
+                "valueReplace": "test"
+            }
+}'
+```
+
+
 ## ``msg`` summary
 
 The ``msg`` payload of the REST interaction with ``pfcon`` is:
