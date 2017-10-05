@@ -58,7 +58,7 @@ Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding va
             }
 }'
 ```
-In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. the variable to replace is ``%HOST_IP``.  All keys in the settings are searched and each that has value ``%HOST_IP`` is flagged for replacement. This replacement is specified with the ``ENV`` string. In this instance the ``%`` is interpreted to indicate an environment variable. Thus, any key that currently contains ``%HOST_IP`` has this replaced with the value from the environment variable ``HOST_IP``.
+In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. In this case, we examine all the key *values* for hits of ``%HOST_IP``.  All keys that contain this string are flagged for replacement. This replacement is specified with the ``ENV`` string, which means search the space of environment variables for a variable called <tt>HOST_IP</tt> and use this value in each of the flagged keys.
 
 We can verify with a quick get call:
 
