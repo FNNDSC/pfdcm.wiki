@@ -29,16 +29,17 @@ pfcon --forever --httpResponse
 First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific <tt>service</tt> name. So, let's confirm a service called <tt>orthanc</tt> as follows:
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+--jsonwrapper 'payload' --msg \
 '{  "action": "internalctl",
     "meta": {
                 "var":     "/service",
                 "set":     {
                              "orthanc" : {
-                                  "IP": "%HOST_IP",
+                                  "server_ip": "%HOST_IP",
                                   "aet": "CHIPS",
                                   "aec": "ORTHANC",
-                                  "port": "4242"
+                                  "server_port": "4242"
                                }
                            }
             }
@@ -48,7 +49,8 @@ First, it might be necessary to set the internal parameters for the remote PACS 
 Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding value in the environment. This of course assumes that the PACS server is running on the same host as the `pfdcm` service itself.
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+--jsonwrapper 'payload' --msg \
 '{  "action": "internalctl",
     "meta": {
                 "var":     "%HOST_IP",
@@ -61,7 +63,8 @@ In the above, the ``valueReplace`` directive indicates we want to replace the va
 We can verify with a quick get call:
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "internalctl",
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+--jsonwrapper 'payload' --msg '{  "action": "internalctl",
     "meta": {
                 "var":     "/",
                 "get":      "value"
@@ -69,9 +72,22 @@ We can verify with a quick get call:
 }'
 ```
  
+# Running an actual PACS Query
 
+Now we are ready to perform an actual PACS Query. 
 
-# return payload
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "PACSquery",
+    "meta": {
+                query = {
+                   'PatientID': 'LILLA-9678',
+                         },
+                service = 'orthanc'
+            }
+}'
+
+```
+
 
 _--30--_
 
