@@ -13,10 +13,10 @@ pfcon --forever --httpResponse
 ```
 
 * Have the following information pertaining to the remote PACS server:
- * IP
- * port
- * AETITLE
- * CALLED AETITLE
+  * IP
+  * port
+  * AETITLE
+  * CALLED AETITLE
 
 
 ## ``msg`` summary
