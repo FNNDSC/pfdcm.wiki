@@ -7,13 +7,17 @@ This page describes how to directly perform a PACS query using `pfdcm`.
 ## Preconditions
 
 * Make sure that ``pfdcm`` has been started (see [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm-startup) for more info)
-* Have the following information pertaining to the remote PACS server:
-** IP
-** port
 
 ```bash
 pfcon --forever --httpResponse
 ```
+
+* Have the following information pertaining to the remote PACS server:
+ * IP
+ * port
+ * AETITLE
+ * CALLED AETITLE
+
 
 ## ``msg`` summary
 
