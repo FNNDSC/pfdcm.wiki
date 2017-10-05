@@ -32,12 +32,14 @@ First, it might be necessary to set the internal parameters for the remote PACS 
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
 '{  "action": "internalctl",
     "meta": {
-                "var":     "/service/orthanc",
+                "var":     "/service",
                 "set":     {
-                              "IP": "%HOST_IP",
-                              "aet": "CHIPS",
-                              "aec": "ORTHANC",
-                              "port": "4242"
+                             "orthanc" : {
+                                  "IP": "%HOST_IP",
+                                  "aet": "CHIPS",
+                                  "aec": "ORTHANC",
+                                  "port": "4242"
+                               }
                            }
             }
 }'
