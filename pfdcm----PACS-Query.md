@@ -26,7 +26,7 @@ pfcon --forever --httpResponse
 
 # Set the internal values for the PACS host
 
-First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific text name. So, let's confirm a service called <tt>orthanc</tt> as follows:
+First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific <tt>service</tt> name. So, let's confirm a service called <tt>orthanc</tt> as follows:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
@@ -52,61 +52,23 @@ Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding va
 '{  "action": "internalctl",
     "meta": {
                 "var":     "%HOST_IP",
-                "valueReplace": "test"
+                "valueReplace": "ENV"
             }
 }'
 ```
+In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. the variable to replace is ``%HOST_IP``.  All keys in the settings are searched and each that has value ``%HOST_IP`` is flagged for replacement. This replacement is specified with the ``ENV`` string. In this instance the ``%`` is interpreted to indicate an environment variable. Thus, any key that currently contains ``%HOST_IP`` has this replaced with the value from the environment variable ``HOST_IP``.
 
-
-## ``msg`` summary
-
-The ``msg`` payload of the REST interaction with ``pfcon`` is:
-
-```json
-'{  "action": "internalctl",
-    "meta": {
-                "var":          "storeAddress",
-                "get":          "value"
-            }
-}'
-```
-
-## ``get``
-
-### ``pfurl`` calling syntax
-
-Assuming satisfied preconditions, let's get some data in the internal tree dictionary of the process
+We can verify with a quick get call:
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "internalctl",
     "meta": {
-                "var":     "/service",
+                "var":     "/",
                 "get":      "value"
             }
 }'
 ```
-
-## ``set``
-
-### ``pfurl`` calling syntax
-
-Assuming satisfied preconditions, we can set an entire dictionary of values
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
-    "meta": {
-                "var":     "/service/test2",
-                "set":     {
-                              "IP": "192.168.1.2",
-                              "aetitle": "aetitle",
-                              "callaetitle": "callaetitle",
-                              "port": "104"
-                           }
-            }
-}'
-```
+ 
 
 
 # return payload
