@@ -80,7 +80,7 @@ Now we are ready to perform an actual PACS Query.
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "PACSquery",
     "meta": {
                 query = {
-                   'PatientID': 'LILLA-9678',
+                   'PatientID': 'LILLA-9731',
                          },
                 service = 'orthanc'
             }
