@@ -6,6 +6,12 @@ This page describes how to directly perform a PACS query using `pfdcm`.
 
 ## Preconditions
 
+* A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 * Make sure that ``pfdcm`` has been started (see [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm-startup) for more info)
 
 ```bash
@@ -18,6 +24,26 @@ pfcon --forever --httpResponse
   * AETITLE
   * CALLED AETITLE
 
+# Set the internal values for the PACS host
+
+First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific text name. So, let's confirm a service called <tt>orthanc</tt> as follows:
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+'{  "action": "internalctl",
+    "meta": {
+                "var":     "/service/orthanc",
+                "set":     {
+                              "IP": "%HOST_IP",
+                              "aet": "CHIPS",
+                              "aec": "ORTHANC",
+                              "port": "4242"
+                           }
+            }
+}'
+```
+
+Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding value in the environment. This of course assumes that the PACS server is running on the same host as the `pfdcm` service itself.
 
 ## ``msg`` summary
 
