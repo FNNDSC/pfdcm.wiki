@@ -31,7 +31,8 @@ The ``msg`` payload of the REST interaction with ``pfdcm`` is:
 Assuming satisfied preconditions, let's say ``hello`` to ``pfdcm``. 
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse \
+--jsonwrapper 'payload' --msg \
 '{  "action": "hello",
     "meta": {
                 "askAbout":     "sysinfo",
