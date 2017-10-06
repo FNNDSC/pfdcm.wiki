@@ -87,13 +87,27 @@ Once the listener service file and directories exist, we can restart (or start) 
 }'
 ```
 
-# Do this all at startup
+# Startup conveniences
 
 A convenience flag is available to `pfdcm` that performs these steps at startup, and is useful for containerization:
 
 ```bash
 pfdcm --forever --httpResponse --startlistener
 ```
+
+Or, effect the same outcome by calling
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+ --jsonwrapper 'payload' --msg '{  
+    "action": "xinetd",
+    "meta": {
+                "object" : "service",
+                "do":      "everything"            
+    }
+}'
+```
+
 
 _--30--_
 
