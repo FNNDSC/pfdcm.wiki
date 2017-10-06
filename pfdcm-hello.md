@@ -36,7 +36,7 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfdcm``.
 '{  "action": "hello",
     "meta": {
                 "askAbout":     "sysinfo",
-                "echoBack":      "Hi there!",
+                "echoBack":      "Hi there!"
             }
 }'
 ```
