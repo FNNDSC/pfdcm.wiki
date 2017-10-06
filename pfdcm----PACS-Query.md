@@ -48,9 +48,10 @@ It might first be necessary to set the internal ``findscu`` variable. The defaul
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
- --jsonwrapper 'payload' --msg '{  "action": "PACSquery",
+ --jsonwrapper 'payload' --msg '{  "action": "PACSinteract",
     "meta": {
-                "query" : {
+                "do":  "query",
+                "on" : {
                    "PatientID": "LILLA-9731"
                          },
                 "PACS" : "orthanc"
