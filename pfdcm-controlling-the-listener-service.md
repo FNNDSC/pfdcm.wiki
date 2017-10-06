@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This page describes how to use `pfdcm` to control a DICOM listener service. This service is managed by `xinetd` 
+This page describes how to use `pfdcm` to control a DICOM listener service. This service is managed by `xinetd`, which manages a listener that intercepts communication sent from a remote PACS host. In the context of this system, the listener is a separate python app called ``px-listen``.
 
 ## Preconditions
 
