@@ -24,53 +24,8 @@ pfcon --forever --httpResponse
   * AETITLE
   * CALLED AETITLE
 
-# Set the internal values specifying the remote PACS host
+* Set the internal values specifying the remote PACS host according to [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----initial-setup---specifying-internal-vars).
 
-First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific <tt>service</tt> name. So, let's configure a service called <tt>orthanc</tt> as follows:
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
-    "meta": {
-                "var":     "/service",
-                "set":     {
-                             "orthanc" : {
-                                  "server_ip": "%HOST_IP",
-                                  "aet": "CHIPS",
-                                  "aec": "ORTHANC",
-                                  "server_port": "4242"
-                               }
-                           }
-            }
-}'
-```
-
-Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding value in the environment. This of course assumes that the PACS server is running on the same host as the `pfdcm` service itself.
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
-    "meta": {
-                "var":     "%HOST_IP",
-                "valueReplace": "ENV"
-            }
-}'
-```
-In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. In this case, we examine all the key *values* for hits of ``%HOST_IP``.  All keys that contain this string are flagged for replacement. This replacement is specified with the ``ENV`` string, which means search the space of environment variables for a variable called <tt>HOST_IP</tt> and use this value in each of the flagged keys.
-
-We can verify with a quick get call:
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg '{  "action": "internalctl",
-    "meta": {
-                "var":     "/",
-                "get":      "value"
-            }
-}'
-```
  
 # Running an actual PACS Query
 
