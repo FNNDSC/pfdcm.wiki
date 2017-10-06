@@ -76,6 +76,21 @@ We can verify with a quick get call:
 
 Now we are ready to perform an actual PACS Query. 
 
+It might first be necessary to set the internal ``findscu`` variable. The default is ``/usr/local/bin/findscu`` however on non-containerized systems it might ``/usr/bin/findscu``.
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+--jsonwrapper 'payload' --msg \
+'{  "action": "internalctl",
+    "meta": {
+                "var":     "/bin/findscu",
+                "set":     "/usr/bin/findscu"
+            }
+}'
+```
+
+
+
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
  --jsonwrapper 'payload' --msg '{  "action": "PACSquery",
