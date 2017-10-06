@@ -30,6 +30,10 @@ pfcon --forever --httpResponse
 
 # If necessary, create the listener service file
 
+On first run, it is necessary to create the service file and associated directories. This assumes the ability to run as root (or passwordless sudo).
+
+First, create the listener service file:
+
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
  --jsonwrapper 'payload' --msg '{  
@@ -52,8 +56,11 @@ and create the listener service directories:
                 "do":      "mkdirs"            
     }
 }'
+```
 
-# Start the listener service file
+# Start the listener service
+
+Once the listener service file and directories exist, we can restart (or start) `xinetd` to service any incoming DICOM data transmissions:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
@@ -64,7 +71,7 @@ and create the listener service directories:
                 "do":      "restart"            
     }
 }'
-
+```
 
 _--30--_
 
