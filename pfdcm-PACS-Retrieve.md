@@ -53,7 +53,7 @@ It might first be necessary to set the internal ``findscu`` variable. The defaul
     "meta": {
                 "do":  "retrieve",
                 "on" : {
-                   "SeriesInstanceUID": "1.3.12.2.1107.5.2.32.35235.2011120608335936039431226.0.0.0"
+                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608335936039431226.0.0.0"
                          },
                 "PACS" : "orthanc"
             }
