@@ -98,7 +98,7 @@ It might first be necessary to set the internal ``findscu`` variable. The defaul
                 "query" : {
                    "PatientID": "LILLA-9731"
                          },
-                "service" : "orthanc"
+                "PACS" : "orthanc"
             }
 }'
 
