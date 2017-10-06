@@ -26,7 +26,7 @@ pfcon --forever --httpResponse
   * AETITLE
   * CALLED AETITLE
 
-* Set the internal values specifying the remote PACS host according to here[https://github.com/FNNDSC/pfdcm/wiki/pfdcm----initial-setup---specifying-internal-vars].
+* Set the internal values specifying the remote PACS host according to [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----initial-setup---specifying-internal-vars).
 
 # Service preconditions
 
