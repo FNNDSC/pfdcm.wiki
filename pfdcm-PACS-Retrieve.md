@@ -25,7 +25,7 @@ pfcon --forever --httpResponse
 
 * Set the internal values specifying the remote PACS host according to [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----initial-setup---specifying-internal-vars).
 
-* Make sure you have a series UID from a previous call to PACS query [here]()
+* Make sure you have a series UID from a previous call to PACS query [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----PACS-Query).
 
  
 # Running an actual PACS Retrieve
