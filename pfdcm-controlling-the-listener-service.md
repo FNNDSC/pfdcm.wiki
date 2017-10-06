@@ -45,7 +45,7 @@ First, create the listener service file:
 }'
 ```
 
-create the listener service directories:
+make the listener service directories:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
