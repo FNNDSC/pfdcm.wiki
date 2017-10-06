@@ -40,6 +40,7 @@ First, it might be necessary to set the internal parameters for the remote PACS 
                              "orthanc" : {
                                   "server_ip": "%HOST_IP",
                                   "aet": "CHIPS",
+                                  "aetl": "CHIPS",
                                   "aec": "ORTHANC",
                                   "server_port": "4242"
                                }
