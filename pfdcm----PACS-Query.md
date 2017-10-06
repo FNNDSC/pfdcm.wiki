@@ -24,7 +24,7 @@ pfcon --forever --httpResponse
   * AETITLE
   * CALLED AETITLE
 
-# Set the internal values for the PACS host
+# Set the internal values specifying the remote PACS host
 
 First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific <tt>service</tt> name. So, let's configure a service called <tt>orthanc</tt> as follows:
 
