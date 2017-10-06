@@ -26,85 +26,44 @@ pfcon --forever --httpResponse
   * AETITLE
   * CALLED AETITLE
 
-# Set the internal values specifying the remote PACS host
+* Set the internal values specifying the remote PACS host according to here[fsdfdsa].
 
-First, it might be necessary to set the internal parameters for the remote PACS host and associate this information with a specific <tt>service</tt> name. So, let's configure a service called <tt>orthanc</tt> as follows:
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
-    "meta": {
-                "var":     "/service",
-                "set":     {
-                             "orthanc" : {
-                                  "server_ip": "%HOST_IP",
-                                  "aet": "CHIPS",
-                                  "aec": "ORTHANC",
-                                  "server_port": "4242"
-                               }
-                           }
-            }
-}'
-```
-
-Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding value in the environment. This of course assumes that the PACS server is running on the same host as the `pfdcm` service itself.
+# If necessary, create the listener service file
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
+ --jsonwrapper 'payload' --msg '{  
+    "action": "xinetd",
     "meta": {
-                "var":     "%HOST_IP",
-                "valueReplace": "ENV"
-            }
+                "object" : "file",
+                "do":      "create"            
+    }
 }'
 ```
-In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. In this case, we examine all the key *values* for hits of ``%HOST_IP``.  All keys that contain this string are flagged for replacement. This replacement is specified with the ``ENV`` string, which means search the space of environment variables for a variable called <tt>HOST_IP</tt> and use this value in each of the flagged keys.
 
-We can verify with a quick get call:
+and create the listener service directories:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg '{  "action": "internalctl",
+ --jsonwrapper 'payload' --msg '{  
+    "action": "xinetd",
     "meta": {
-                "var":     "/",
-                "get":      "value"
-            }
+                "object" : "service",
+                "do":      "mkdirs"            
+    }
 }'
-```
- 
-# Running an actual PACS Query
 
-Now we are ready to perform an actual PACS Query. 
-
-It might first be necessary to set the internal ``findscu`` variable. The default is ``/usr/local/bin/findscu`` however on non-containerized systems it might ``/usr/bin/findscu``.
+# Start the listener service file
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
---jsonwrapper 'payload' --msg \
-'{  "action": "internalctl",
+ --jsonwrapper 'payload' --msg '{  
+    "action": "xinetd",
     "meta": {
-                "var":     "/bin/findscu",
-                "set":     "/usr/bin/findscu"
-            }
+                "object" : "service",
+                "do":      "restart"            
+    }
 }'
-```
-
-
-
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
- --jsonwrapper 'payload' --msg '{  "action": "PACSquery",
-    "meta": {
-                "query" : {
-                   "PatientID": "LILLA-9731"
-                         },
-                "service" : "orthanc"
-            }
-}'
-
-```
 
 
 _--30--_
