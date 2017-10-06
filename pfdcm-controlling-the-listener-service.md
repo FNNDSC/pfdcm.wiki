@@ -28,7 +28,7 @@ pfcon --forever --httpResponse
 
 * Set the internal values specifying the remote PACS host according to here[fsdfdsa].
 
-# If necessary, create the listener service file
+# Service preconditions
 
 On first run, it is necessary to create the service file and associated directories. This assumes the ability to run as root (or passwordless sudo).
 
@@ -45,7 +45,7 @@ First, create the listener service file:
 }'
 ```
 
-and create the listener service directories:
+create the listener service directories:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
@@ -57,6 +57,20 @@ and create the listener service directories:
     }
 }'
 ```
+
+and install the listener service file in the correct place
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+ --jsonwrapper 'payload' --msg '{  
+    "action": "xinetd",
+    "meta": {
+                "object" : "file",
+                "do":      "install"            
+    }
+}'
+```
+
 
 # Start the listener service
 
