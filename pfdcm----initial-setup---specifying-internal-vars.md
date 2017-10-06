@@ -35,7 +35,7 @@ First, it might be necessary to set the internal parameters for the remote PACS 
 --jsonwrapper 'payload' --msg \
 '{  "action": "internalctl",
     "meta": {
-                "var":     "/service",
+                "var":     "/PACS",
                 "set":     {
                              "orthanc" : {
                                   "server_ip": "%HOST_IP",
