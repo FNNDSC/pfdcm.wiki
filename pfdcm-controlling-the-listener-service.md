@@ -8,6 +8,13 @@ This page describes how to use `pfdcm` to control a DICOM listener service. This
 
 * `xinetd` on the system running ``pfdcm`` -- be it a container or "on the metal".
 
+  * If "on the metal" make sure to also:
+
+     * ```bash
+pip3 install pypx
+```
+
+
 * A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
 
 ```bash
