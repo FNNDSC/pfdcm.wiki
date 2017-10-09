@@ -51,7 +51,15 @@ Navigate to a directory containing a set of subdirectories, each with DICOM data
 ```
 dicom_dirSend.bash -v 10 -a ORTHANC -c CHIPS -h localhost -p 4242 -E dcm *
 ```
+# View data
 
+Check on the pushed data by navigating (in a browser) to
+
+```
+http://localhost:4242
+```
+
+using ``orthanc`` as the username and password.
 
 _--30--_
 
