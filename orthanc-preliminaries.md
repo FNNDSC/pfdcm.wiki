@@ -12,6 +12,10 @@ This page describes how to setup/run the ``orthanc-fnndsc`` docker image to act 
 
 * ``dcmtk`` packages
 
+```bash
+sudo apt install dcmtk
+```
+
 
 # Setup the `orthanc` service
 
@@ -36,8 +40,17 @@ docker-compose up
 
 # Push DICOM data to `orthanc`
 
-## Pre
+## Preliminaries
 
+Make sure the ``orthanc-fnndsc`` container is instantiated
+
+## PUSH
+
+Navigate to a directory containing a set of subdirectories, each with DICOM data ending in ``dcm``. 
+
+```
+dicom_dirSend.bash -v 10 -a ORTHANC -c CHIPS -h localhost -p 4242 -E dcm *
+```
 
 
 _--30--_
