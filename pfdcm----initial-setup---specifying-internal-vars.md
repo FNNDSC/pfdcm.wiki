@@ -89,10 +89,6 @@ It might be necessary to set some more simple internal variables, too. For examp
             }
 }'
 ```
-# Creating an `xinted` service file
-
-
-
 
 _--30--_
 
