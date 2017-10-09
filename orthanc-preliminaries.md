@@ -56,7 +56,7 @@ dicom_dirSend.bash -v 10 -a ORTHANC -c CHIPS -h localhost -p 4242 -E dcm *
 Check on the pushed data by navigating (in a browser) to
 
 ```
-http://localhost:4242
+[http://localhost:4242](http://localhost:4242)
 ```
 
 using ``orthanc`` as the username and password.
