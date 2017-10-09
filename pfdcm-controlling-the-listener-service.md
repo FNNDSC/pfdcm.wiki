@@ -10,9 +10,15 @@ This page describes how to use `pfdcm` to control a DICOM listener service. This
 
   * If "on the metal" make sure to also:
 
-     * ```bash
+     * Install `pypx` as per your host system. Using ``pip3``:
+       ```bash
        pip3 install pypx
        ```
+     * Make sure the listener is linked to its proper location:
+      ```bash
+      cd /usr/local/bin
+      ln -s /home/you/src/pypx/bin/px-listen .
+      ```
 
 
 * A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
