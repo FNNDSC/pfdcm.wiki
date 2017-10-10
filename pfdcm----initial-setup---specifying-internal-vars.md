@@ -63,7 +63,50 @@ Here, the <tt>%HOST_UP</tt> string will be parsed to set to the corresponding va
 ```
 In the above, the ``valueReplace`` directive indicates we want to replace the value of some key in the internal settings. In this case, we examine all the key *values* for hits of ``%HOST_IP``.  All keys that contain this string are flagged for replacement. This replacement is specified with the ``ENV`` string, which means search the space of environment variables for a variable called <tt>HOST_IP</tt> and use this value in each of the flagged keys.
 
-We can verify with a quick get call:
+# Set a remote PACS directly from the command line
+
+The above calls can be instantiated directly at run time by starting the server with
+
+```bash
+./pfdcm --forever --httpResponse --startlistener --setPACS \
+'{
+    "orthanc" : {
+        "server_ip": "%HOST_IP",
+        "aet": "CHIPS",
+        "aet_listener": "CHIPS",
+        "aec": "ORTHANC",
+        "server_port": "4242"
+    }
+}'
+```
+
+Multiple PACS targets can be set concurrently from the command line, for example:
+
+```bash
+./pfdcm --forever --httpResponse --startlistener --setPACS \
+'{
+    "orthanc" : {
+        "server_ip": "%HOST_IP",
+        "aet": "CHIPS",
+        "aet_listener": "CHIPS",
+        "aec": "ORTHANC",
+        "server_port": "4242"
+    },
+    "orthanc2" : {
+        "server_ip": "%HOST_IP",
+        "aet": "CHIPS2",
+        "aet_listener": "CHIPS2",
+        "aec": "ORTHANC",
+        "server_port": "4343"
+    }
+}'
+```
+
+
+
+# Get internal variable tree state
+
+The internal variable tree state can be verified with a quick get call:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
