@@ -1,4 +1,4 @@
-# `pfdcm` initial setup / specifying internal vars
+# 1. `pfdcm` initial setup / specifying internal vars
 
 ## Abstract
 
