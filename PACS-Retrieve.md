@@ -61,6 +61,28 @@ It might first be necessary to set the internal ``findscu`` variable. The defaul
 
 ```
 
+# Checking on the status of a PACS Retrieve
+
+The PACS retrieve is an asynchronous process. First, the remote PACS is asked to push DICOM data to a destination service running on a host that has been preconfigured in the PACS. Then, on this host, a separate listener service intercepts transmission and unpacks the data according to some schema.
+
+In our system, the listener system is part of ``pypx`` and a specific subcomponent unpacks the data on the listener file system. 
+
+All of this is not directly relevant, however, to an end user, who merely interrogates ``pfdcm`` for the status of a retrieve:
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+ --jsonwrapper 'payload' --msg '{  "action": "PACSinteract",
+    "meta": {
+                "do":  "retrieveStatus",
+                "on" : {
+                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608335936039431226.0.0.0"
+                         },
+                "PACS" : "orthanc"
+            }
+}'
+
+```
+
 
 _--30--_
 
