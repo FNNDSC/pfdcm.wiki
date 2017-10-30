@@ -75,7 +75,7 @@ All of this is not directly relevant, however, to an end user, who merely interr
     "meta": {
                 "do":  "retrieveStatus",
                 "on" : {
-                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608335936039431226.0.0.0"
+                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120607520430264805764.0.0.0"
                          },
                 "PACS" : "orthanc"
             }
