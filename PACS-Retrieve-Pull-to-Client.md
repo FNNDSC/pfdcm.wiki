@@ -38,7 +38,7 @@ Data is typically retrieved on SeriesInstanceUID, and this is also used to pull 
     "meta": {
                 "do":  "pull",
                 "on" : {
-                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608335936039431226.0.0.0"
+                   "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608041225195630230.0.0.0"
                          },
                 "to" : "/tmp/data"
             }
