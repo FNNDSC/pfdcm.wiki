@@ -58,18 +58,15 @@ All of this is not directly relevant, however, to an end user, who merely interr
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
- --jsonwrapper 'payload' --msg '{  "action": "pullPath",
+ --jsonwrapper 'payload' --msg '{  "action": "PACSinteract",
     "meta": {
+                "do":  "retrieveStatus",
                 "on" : {
                    "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608041225195630230.0.0.0"
                          },
-                "to": {
-                   "path": "/some/path",
-                   "createDir": true
-                      }
+                "PACS" : "orthanc"
             }
 }'
-
 ```
 
 
