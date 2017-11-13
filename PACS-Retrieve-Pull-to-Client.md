@@ -34,13 +34,15 @@ Data is typically retrieved on SeriesInstanceUID, and this is also used to pull 
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
- --jsonwrapper 'payload' --msg '{  "action": "internalDB",
+ --jsonwrapper 'payload' --msg '{  "action": "pullPath",
     "meta": {
-                "do":  "pull",
                 "on" : {
                    "series_uid": "1.3.12.2.1107.5.2.32.35235.2011120608041225195630230.0.0.0"
                          },
-                "to" : "/tmp/data"
+                "to": {
+                   "path": "/some/path",
+                   "createDir": true
+                      }
             }
 }'
 
