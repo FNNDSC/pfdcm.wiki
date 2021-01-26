@@ -27,13 +27,13 @@ pfcon --forever --httpResponse
 
 * Make sure you have a series UID from a previous call to PACS query [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----PACS-Query).
 
- 
+
 # Pulling based on SeriesInstanceUID
 
 Data is typically retrieved on SeriesInstanceUID, and this is also used to pull data from ``pfdcm`` to the local client.
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd \
  --jsonwrapper 'payload' --msg '{  "action": "pullPath",
     "meta": {
                 "on" : {
@@ -57,7 +57,7 @@ In our system, the listener system is part of ``pypx`` and a specific subcompone
 All of this is not directly relevant, however, to an end user, who merely interrogates ``pfdcm`` for the status of a retrieve:
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd --httpResponseBodyParse \
+./pfurl --verb POST --raw --http ${HOST_IP}:5015/api/v1/cmd \
  --jsonwrapper 'payload' --msg '{  "action": "PACSinteract",
     "meta": {
                 "do":  "retrieveStatus",
